@@ -1,26 +1,45 @@
 # KeyFlux
 
-An advanced LSPosed/Xposed module designed to unlock the hidden capabilities and experimental features of Google Keyboard (Gboard). KeyFlux seamlessly integrates new options directly into Gboard's native settings.
+An advanced LSPosed/Xposed module to customize Google Keyboard (Gboard).
 
-🔗 **Original Repository & Source Code:** [https://github.com/NawafCode/KeyFlux](https://github.com/NawafCode/KeyFlux)
+KeyFlux exposes selected hidden and experimental Gboard feature flags, improves clipboard retention and privacy, and injects its own settings into Gboard's native settings screen when the installed version supports it.
 
-## 🚀 Features (Shortened)
-- **Experimental & AI Features:** Unlock TFLite Neural Engine, Proactive Emoji Kitchen, Inline Smart Suggestions, and Material Silk Redesign.
-- **Enhanced Clipboard Action Chips:** Extract entities from copied text and bypass clipboard limits.
-- **Hidden Flags:** Easily toggle internal Gboard Phenotype flags.
-- **Floating Layouts & Multilingual:** Unlock floating keyboard options and concurrent multilingual typing.
-- **Privacy Focused:** Completely safe with no sensitive data logged.
+🔗 **Source code:** [https://github.com/NawafCode/KeyFlux](https://github.com/NawafCode/KeyFlux)
 
-## 🛠 Installation
-1. Install **LSPosed** or **Vector** on your rooted Android device.
-2. Download the latest KeyFlux APK from the [Original Repository Releases](https://github.com/NawafCode/KeyFlux/releases).
-3. Install the APK and open your Hook Manager (LSPosed/Vector).
-4. Enable the **KeyFlux** module and make sure **Gboard** is selected in the module scope.
-5. Force stop Gboard to apply the changes.
-6. Open Gboard Settings to explore your new features!
+## Features
 
-## 📱 Compatibility
-- **Android Versions:** Android 10 (API 29) to Android 17 (API 37)
-- **Target App:** Google Gboard (13.x - 17.x)
-- **Hook Framework:** Vector (Recommended), LSPosed 1.8.x - 1.9.x
-- **Architecture:** `arm64-v8a`, `x86_64`
+- **Feature flags** — toggles for selected Gboard flags: smart compose / inline suggestions, grammar checker, multilingual typing, floating & split keyboard, Emoji Kitchen, access-point redesign, metered downloads, TFLite engine, and the fast-access bar. At load time KeyFlux scans the installed Gboard and disables any toggle whose flags are missing from that version.
+- **Privacy** — disable personalized learning (`IME_FLAG_NO_PERSONALIZED_LEARNING`), block telemetry and analytics, drop clearcut usage events, and keep the keyboard offline (airplane mode).
+- **Clipboard** — configurable history size and retention (0 days = forever), sensitive-clip protection so passwords and OTPs are never stored, and a paste sanitizer that strips tracking parameters from links.
+- **AMOLED theme** — deepens Gboard's dark surface colors to pure black.
+- **Settings integration** — KeyFlux options are injected into Gboard's own settings, anchored near their related sections, with a status row showing what actually loaded and an in-app update check.
+- **Text input** — `.date` shortcut, `;time`/`;dt`/`;dtt`/`;clip` macros, `;undo`/`;redo`, and per-app profiles.
+
+## What KeyFlux does NOT do
+
+- No AI assistant.
+- No encryption — preferences are stored as plaintext in the module's own SharedPreferences.
+- It does not force a real incognito session in Gboard; "Disable personalized learning" reflects exactly what `IME_FLAG_NO_PERSONALIZED_LEARNING` does.
+
+## Compatibility
+
+| Component | Notes |
+|---|---|
+| Target apps | Google Gboard (`com.google.android.inputmethod.latin`), Samsung Keyboard (`com.samsung.android.honeyboard`) |
+| Hook frameworks | [Vector](https://github.com/NawafCode/Vector) recommended; LSPosed-compatible frameworks may work with varying behavior |
+| Architecture | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| Android | 5.1 (API 22) and newer; LSPosed itself needs 8.1+ |
+
+Some flags are controlled remotely by Google and may not activate even when forced on. On Samsung Keyboard only clipboard, AMOLED, privacy and the macros apply — the flag toggles disable themselves there.
+
+## Installation
+
+1. Install an LSPosed-compatible hook framework on a rooted device.
+2. Download the latest KeyFlux APK from the release below.
+3. Install the APK and enable the module in your hook manager.
+4. Select **Gboard** as the module scope.
+5. Force stop Gboard, then configure KeyFlux from Gboard's settings.
+
+## License
+
+MIT
