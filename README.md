@@ -1,5 +1,5 @@
 # KeyFlux
-
+https://github.com/NawafCode/KeyFlux
 KeyFlux is a modern libxposed (API 102) module for customizing Google Keyboard (Gboard), with automatic hot-reload support.
 
 It exposes selected hidden or experimental Gboard feature flags, expands clipboard history and retention, adds privacy and typing tools, and injects its settings into the keyboard's own settings screen.
